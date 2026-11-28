@@ -1,7 +1,5 @@
-import { getCollection } from '../server/database';
+import { collections } from '../server/database';
 import CompanySchemas from '../validations/Company';
-
-const COMPANY_COLLECTION = 'companies';
 
 const createCompany = async (companyData: Object) => {
   console.log("Validating company data");
@@ -9,12 +7,21 @@ const createCompany = async (companyData: Object) => {
   if (error) {
     throw new Error(`Validation error: ${error.message}`);
   }
-  const collection = getCollection(COMPANY_COLLECTION);
+  const collection = collections.companies;
   console.log("Inserting company data into MongoDB:", value);
   const result = await collection.insertOne(value);
   return result;
 }
 
+const getAllCompanies = async () => {
+  console.log("Retrieving all companies from MongoDB");
+  const collection = collections.companies;
+  const result = await collection.find({}).toArray();
+  console.log("Companies retrieved successfully:", result);
+  return result;
+}
+
 export default {
-  createCompany
+  createCompany,
+  getAllCompanies
 }

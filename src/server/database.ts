@@ -12,7 +12,14 @@ const getCollection = (collectionName: string) => {
     return client.db("RateMyCoop").collection(collectionName);
 }
 
+const collections = {
+  companies: getCollection("companies"),
+  degrees: getCollection("degrees"),
+  reviews: getCollection("reviews"),
+  users: getCollection("users")
+}
+
 export {
   client as default,
-  getCollection
+  collections
 };

@@ -1,4 +1,5 @@
 import express, { type Request, type Response} from 'express';
+import cookieParser from "cookie-parser";
 import startServer from './server';
 import Routes from './routes';
 require('dotenv').config();
@@ -8,6 +9,7 @@ const PORT = process.env.PORT || 8000;
 
 // Middleware to parse JSON bodies
 app.use(express.json());
+app.use(cookieParser());
 
 app.get('/', (req: Request, res: Response) => {
   res.json({ message: 'API running' });
