@@ -1,5 +1,7 @@
-import router from './user.routes';
-import CompanyController from '../controller/companyController';
+import { Router } from 'express';
+import CompanyController from '../controllers/companyController';
+
+const router = Router();
 
 router.post('/create', async (req, res) => {
   try {

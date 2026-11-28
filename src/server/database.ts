@@ -16,7 +16,8 @@ const collections = {
   companies: getCollection("companies"),
   degrees: getCollection("degrees"),
   reviews: getCollection("reviews"),
-  users: getCollection("users")
+  users: getCollection("users"),
+  industries: getCollection("industries"),
 }
 
 export {

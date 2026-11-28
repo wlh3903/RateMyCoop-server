@@ -1,14 +1,15 @@
 import client from "./database";
+import logger from "../config/logger";
 
 async function startServer() {
     try {
         await client.connect();
 
-        console.log("Connected to MongoDB");
+        logger.info("Connected to MongoDB");
 
         // Initialize your Express application here
     } catch (error) {
-        console.error("Failed to connect to MongoDB:", error);
+        logger.error({ err: error }, "Failed to connect to MongoDB");
         process.exit(1);
     }
 }

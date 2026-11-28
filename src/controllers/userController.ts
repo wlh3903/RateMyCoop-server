@@ -1,28 +1,29 @@
 import UserService from '../services/UserService';
 import { UserCreateData, UserLoginData } from '../types/user.types';
+import logger from '../config/logger';
 
 const createUser = async (userData: UserCreateData) => {
-  console.log("Attempting to create user");
+  logger.info("Attempting to create user");
   const result = await UserService.createUser(userData);
   if (result.acknowledged) {
-    console.log("User created successfully:", result);
+    logger.info("User created successfully");
     return result;
   }
   else {
-    console.error("Failed to create user")
+    logger.error("Failed to create user")
     throw new Error("Failed to create user");
   }
 }
 
 const loginUser = async (userData: UserLoginData) => {
-  console.log("Attempting to login user");
+  logger.info("Attempting to login user");
   const result = await UserService.loginUser(userData);
   if (result) {
-    console.log("User logged in successfully:", result);
+    logger.info("User logged in successfully");
     return result;
   }
   else {
-    console.error("Failed to login user")
+    logger.error("Failed to login user")
     throw new Error("Failed to login user");
   }
 }

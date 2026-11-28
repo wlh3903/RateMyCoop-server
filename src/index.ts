@@ -1,6 +1,7 @@
 import express, { type Request, type Response} from 'express';
 import cookieParser from "cookie-parser";
 import startServer from './server';
+import logger from './config/logger';
 import Routes from './routes';
 require('dotenv').config();
 
@@ -21,8 +22,8 @@ app.use(Routes);
 // Start the server
 startServer().then(() => {
   app.listen(PORT)
-  console.log(`MongoDb Connection established. Server is running at http://localhost:${PORT}`);
+  logger.info({ port: PORT }, "MongoDB connection established and server is running");
 }).catch((error: any) => {
-  console.error('Failed to start the server:', error);
+  logger.error({ err: error }, 'Failed to start the server');
   process.exit(1);
 });

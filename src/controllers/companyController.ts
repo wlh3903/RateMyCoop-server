@@ -1,27 +1,28 @@
 import CompaniesService from '../services/CompanyService';
+import logger from '../config/logger';
 
 const createCompany = async (companyData: Object) => {
-  console.log("Attempting to create company");
+  logger.info("Attempting to create company");
   const result = await CompaniesService.createCompany(companyData);
   if (result.acknowledged) {
-    console.log("Company created successfully:", result);
+    logger.info("Company created successfully");
     return result;
   }
   else {
-    console.error("Failed to create company")
+    logger.error("Failed to create company")
     throw new Error("Failed to create company");
   }
 }
 
 const getAllCompanies = async () => {
-  console.log("Attempting to retrieve all companies");
+  logger.info("Attempting to retrieve all companies");
   const result = await CompaniesService.getAllCompanies();
   if (result) {
-    console.log("Companies retrieved successfully:", result);
+    logger.info("Companies retrieved successfully");
     return result;
   }
   else {
-    console.error("Failed to retrieve companies")
+    logger.error("Failed to retrieve companies")
     throw new Error("Failed to retrieve companies");
   }
 }
